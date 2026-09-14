@@ -6,24 +6,22 @@
 #include <Wire.h>
 #include <INA228.h>
 
-const int LED_PIN = 48;
-const int HALL_PIN = 12;
-const int ONE_WIRE_BUS = 9;
-const int SDA_PIN = 3;
-const int SCL_PIN = 46;
-const int PWM_PIN = 15;
-const int VRY_PIN = 1;
+constexpr int LED_PIN = 48;
+constexpr int HALL_PIN = 12;
+constexpr int ONE_WIRE_BUS = 9;
+constexpr int SDA_PIN = 3;
+constexpr int SCL_PIN = 46;
+constexpr int PWM_PIN = 15;
+constexpr int VRY_PIN = 1;
 
-const int PWM_FREQ = 50;
-const int LEDC_CHANNEL = 0;
-const int RESOLUTION = 14;
-const int MIN_PW = 1000;
-const int MAX_PW = 2000;
-const int MIN_DUTY_CYCLE = (1000 * 16384) / 20000;
-const int NEUTRAL_DUTY_CYCLE = (1500 * 16384) / 20000;
-const int MAX_DUTY_CYCLE = (MAX_PW * 16384) / 20000; // When fully set up, test for true max with rpm graph.
-
-const int testDutyCycle = (1200 * 16384) / 20000;
+constexpr int PWM_FREQ = 50;
+constexpr int LEDC_CHANNEL = 0;
+constexpr int RESOLUTION = 14;
+constexpr int MIN_PW_US = 1000;
+constexpr int MAX_PW_US = 2000;
+constexpr uint16_t MIN_DUTY_CYCLE = (1000 * 16384) / 20000;
+constexpr uint16_t NEUTRAL_DUTY_CYCLE = (1500 * 16384) / 20000;
+constexpr uint16_t MAX_DUTY_CYCLE = (MAX_PW_US * 16384) / 20000; // When fully set up, test for true max with rpm graph.
 
 Adafruit_NeoPixel boardLed(1, LED_PIN, NEO_GRB + NEO_KHZ800);
 OneWire onewire(ONE_WIRE_BUS);
@@ -134,7 +132,7 @@ void loop()
 
   int hallState = digitalRead(12);
   int yRaw = analogRead(VRY_PIN);
-  int throttleDuty = joystickDuty(yRaw);
+  uint16_t throttleDuty = joystickDuty(yRaw);
   ledcWrite(LEDC_CHANNEL, throttleDuty);
 
   Serial.println(throttleDuty);
@@ -182,5 +180,5 @@ int joystickDuty(int raw)
 
 int clampPW(int value)
 {
-  return max(MIN_PW, min(MAX_PW, value));
+  return max(MIN_PW_US, min(MAX_PW_US, value));
 }

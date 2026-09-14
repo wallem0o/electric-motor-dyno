@@ -1,10 +1,10 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v0.3.0`
+**Project Version:** `v0.3.1`
 
-## CURRENT STATUS 09-12-2026
-Joystick now can control forward and reverse on the motor. 
+## LATEST UPDATE 09-14-2026
+Changed `const` variables to `constexpr` and defined duty cycles as `uint8_t`. Learning how to optimize code for embedded systems, albeit right now there is not much difference to my program.
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.
