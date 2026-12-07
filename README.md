@@ -1,10 +1,14 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v0.3.1`
+**Project Version:** `v1.0.0`
 
-## LATEST UPDATE 09-14-2026
-Changed `const` variables to `constexpr` and defined duty cycles as `uint8_t`. Learning how to optimize code for embedded systems, albeit right now there is not much difference to my program.
+## LATEST UPDATE 12-07-2026
+Updated program to satisfy Object-Oriented Programming practices.
+My engineering courses have been getting in the way of my dyno project :( 
+Goal is to finish this winter break.
+
+I will be back
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.
