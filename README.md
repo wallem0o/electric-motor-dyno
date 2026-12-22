@@ -3,7 +3,7 @@ By Josh Wall
 
 **Project Version:** `v1.1.0`
 
-## LATEST UPDATE 12-07-2026
+## LATEST UPDATE 12-21-2026
 Further changes made to the program files, currently INA228 0x41 fails to connect
 Need to debug, then finalizing wiring will be next issue.
 Goal is still to finish this winter break.
