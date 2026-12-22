@@ -12,13 +12,13 @@ bool PowerMonitor::init()
 {
     if (sensor.begin())
     {
-        Serial.println("INA228_1  successfully connected.");
+        Serial.printf("INA228 sensor (0x%02x) successfully connected.\n", address);
         sensor.setMaxCurrentShunt(max_current, shunt);
     }
 
     else
     {
-        Serial.printf("Failed to connect to INA228: ", address, "\n");
+        Serial.printf("INA228 sensor (0x%02x) failed to connect.\n", address);
         return false;
     }
 
@@ -32,8 +32,25 @@ PowerReading PowerMonitor::getReading()
     reading.timestamp = esp_timer_get_time();
     reading.current = sensor.getCurrent();
     reading.voltage = sensor.getBusVoltage();
-    reading.power = sensor.getPower();
-    reading.tempC = sensor.getTemperature();
+    reading.power = sensor.getMilliWatt();
+    // reading.tempC = sensor.getTemperature();
 
     return reading;
+}
+
+void PowerMonitor::displayReadingSERIAL()
+{
+    Serial.printf("INA228 (0x%02x):\n", address);
+    Serial.println("\nBUSV\tSHUNTV\tCURRENT\tPOWER\tTEMP");
+    Serial.print(sensor.getBusVoltage());
+    Serial.print("\t");
+    Serial.print(sensor.getShuntMilliVolt());
+    Serial.print("\t");
+    Serial.print(sensor.getMilliAmpere());
+    Serial.print("\t");
+    Serial.print(sensor.getMilliWatt());
+    Serial.print("\t");
+    // Serial.print(sensor.getTemperature());
+    Serial.println();
+    Serial.println();
 }

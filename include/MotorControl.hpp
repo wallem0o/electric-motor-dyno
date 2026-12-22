@@ -17,7 +17,7 @@ public:
 
     bool init();
     void arm();
-    void runMotor();
+    void runMotor(bool display);
 
 private:
     MotorParams params;

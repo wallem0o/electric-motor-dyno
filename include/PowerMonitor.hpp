@@ -18,6 +18,7 @@ public:
 
     bool init();
     PowerReading getReading();
+    void displayReadingSERIAL();
 
 private:
     INA228 sensor;

@@ -27,13 +27,16 @@ void MotorControl::arm()
     delay(5000);
 }
 
-void MotorControl::runMotor()
+void MotorControl::runMotor(bool display)
 {
     uint8_t yRaw = analogRead(joystickPin);
     uint16_t throttleDuty = joystickDuty(yRaw);
     ledcWrite(params.ledc_channel, throttleDuty);
 
-    Serial.println(throttleDuty);
+    if (display)
+    {
+        Serial.println(throttleDuty);
+    }
 }
 
 uint16_t MotorControl::joystickDuty(uint16_t raw)
