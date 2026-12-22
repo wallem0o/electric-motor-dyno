@@ -1,14 +1,12 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v1.0.0`
+**Project Version:** `v1.1.0`
 
 ## LATEST UPDATE 12-07-2026
-Updated program to satisfy Object-Oriented Programming practices.
-My engineering courses have been getting in the way of my dyno project :( 
-Goal is to finish this winter break.
-
-I will be back
+Further changes made to the program files, currently INA228 0x41 fails to connect
+Need to debug, then finalizing wiring will be next issue.
+Goal is still to finish this winter break.
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.
