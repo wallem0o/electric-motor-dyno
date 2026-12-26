@@ -14,7 +14,7 @@
 class PowerMonitor
 {
 public:
-    PowerMonitor(const uint8_t& address_, const uint8_t max_current_, const float shunt_) : sensor(address), max_current(max_current_), shunt(shunt_), address(address_) {}
+    PowerMonitor(const uint8_t& address_, const uint8_t max_current_, const float shunt_) : sensor(address_), max_current(max_current_), shunt(shunt_), address(address_) {}
 
     bool init();
     PowerReading getReading();

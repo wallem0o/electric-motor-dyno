@@ -50,7 +50,7 @@ void PowerMonitor::displayReadingSERIAL()
     Serial.print("\t");
     Serial.print(sensor.getMilliWatt());
     Serial.print("\t");
-    // Serial.print(sensor.getTemperature());
+    Serial.print(sensor.getTemperature());
     Serial.println();
     Serial.println();
 }

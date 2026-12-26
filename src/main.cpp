@@ -48,6 +48,20 @@ namespace
 			Serial.print(deviceAddress[i], HEX);
 		}
 	}
+
+	void scanI2C(TwoWire &bus = Wire)
+	{
+		for (uint8_t addr = 0x40; addr <= 0x41; addr++)
+		{
+			bus.beginTransmission(addr);
+			uint8_t err = bus.endTransmission();
+
+			if (err == 0)
+				Serial.printf("0x%02X: FOUND\n", addr);
+			else
+				Serial.printf("0x%02X: FAILED (error %u)\n", addr, err);
+		}
+	}
 }
 
 void setup()
@@ -68,14 +82,19 @@ void setup()
 
 	Wire.setPins(SDA_PIN, SCL_PIN);
 
+	
 	if (Wire.begin())
 	{
 		Serial.println("I2C controller initialized.");
-
+		
+		Serial.println("Starting scan");
+		scanI2C();
+		Serial.println("Finished scan");
+		
 		inputPower.init();
 		outputPower.init();
 	}
-
+	
 	else
 	{
 		Serial.println("I2C Connection Failed.");
@@ -87,9 +106,10 @@ void setup()
 			delay(500);
 		}
 	}
-
+	
 	bldc.init();
 	bldc.arm();
+	delay(1000);
 }
 
 void loop()
@@ -99,7 +119,7 @@ void loop()
 
 	int hallState = digitalRead(12);
 
-	bldc.runMotor(true);
+	bldc.runMotor(false);
 
 	tempSensors.requestTemperatures();
 
@@ -107,12 +127,12 @@ void loop()
 	float genTempC = tempSensors.getTempC(GEN_TEMP_ADDR);
 	float ambTempC = tempSensors.getTempC(AMBIENT_TEMP_ADDR);
 
+	Serial.printf("Temps: %.2f, %.2f, %.2f\n\n", motorTempC, genTempC, ambTempC);
+
 	PowerReading inputReading = inputPower.getReading();
 	PowerReading outputReading = outputPower.getReading();
 
-	// inputPower.displayReadingSERIAL();
-	// outputPower.displayReadingSERIAL();
-	// delay(2000);
-
-
+	inputPower.displayReadingSERIAL();
+	outputPower.displayReadingSERIAL();
+	delay(2000);
 }

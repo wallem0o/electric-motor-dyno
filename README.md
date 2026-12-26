@@ -1,12 +1,10 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v1.1.0`
+**Project Version:** `v1.2.0`
 
-## LATEST UPDATE 12-21-2026
-Further changes made to the program files, currently INA228 0x41 fails to connect
-Need to debug, then finalizing wiring will be next issue.
-Goal is still to finish this winter break.
+## LATEST UPDATE 12-26-2026
+INA228 bug fixed, forgot an underscore in the constructor.
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.
