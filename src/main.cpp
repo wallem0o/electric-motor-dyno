@@ -99,7 +99,7 @@ void loop()
 
 	int hallState = digitalRead(12);
 
-	bldc.runMotor(false);
+	bldc.runMotor(true);
 
 	tempSensors.requestTemperatures();
 
@@ -110,7 +110,9 @@ void loop()
 	PowerReading inputReading = inputPower.getReading();
 	PowerReading outputReading = outputPower.getReading();
 
-	inputPower.displayReadingSERIAL();
-	outputPower.displayReadingSERIAL();
-	delay(2000);
+	// inputPower.displayReadingSERIAL();
+	// outputPower.displayReadingSERIAL();
+	// delay(2000);
+
+
 }

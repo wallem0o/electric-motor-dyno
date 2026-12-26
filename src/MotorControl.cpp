@@ -29,19 +29,20 @@ void MotorControl::arm()
 
 void MotorControl::runMotor(bool display)
 {
-    uint8_t yRaw = analogRead(joystickPin);
+    uint16_t yRaw = analogRead(joystickPin);
     uint16_t throttleDuty = joystickDuty(yRaw);
     ledcWrite(params.ledc_channel, throttleDuty);
 
     if (display)
     {
+        Serial.println(yRaw);
         Serial.println(throttleDuty);
     }
 }
 
 uint16_t MotorControl::joystickDuty(uint16_t raw)
 {
-    float yFactor = (raw - 2048) / 2048.0;
+    float yFactor = (raw - 2048.0) / 2048.0;
 
     if (abs(yFactor) < 0.08)
     {
