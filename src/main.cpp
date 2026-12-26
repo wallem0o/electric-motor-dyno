@@ -47,6 +47,7 @@ namespace
 				Serial.print("0");
 			Serial.print(deviceAddress[i], HEX);
 		}
+		Serial.println();
 	}
 
 	void scanI2C(TwoWire &bus = Wire)
@@ -76,12 +77,21 @@ void setup()
 	analogSetAttenuation(ADC_11db);
 
 	tempSensors.begin();
-	tempSensors.setWaitForConversion(false);
+	tempSensors.setWaitForConversion(true);
+
+	DeviceAddress test1, test2, test3;
+	tempSensors.getAddress(test1, 0);
+	tempSensors.getAddress(test2, 1);
+	tempSensors.getAddress(test3, 2);
+
+	printAddress(test1);
+	printAddress(test2);
+	printAddress(test3);
+
 
 	pinMode(HALL_PIN, INPUT_PULLUP);
 
 	Wire.setPins(SDA_PIN, SCL_PIN);
-
 	
 	if (Wire.begin())
 	{
@@ -134,5 +144,5 @@ void loop()
 
 	inputPower.displayReadingSERIAL();
 	outputPower.displayReadingSERIAL();
-	delay(2000);
+	delay(100);
 }

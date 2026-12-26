@@ -1,10 +1,11 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v1.2.0`
+**Project Version:** `v1.3.0`
 
 ## LATEST UPDATE 12-26-2026
-INA228 bug fixed, forgot an underscore in the constructor.
+All sensors up and running.
+Adding OLED screen functionality now yay.
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.
