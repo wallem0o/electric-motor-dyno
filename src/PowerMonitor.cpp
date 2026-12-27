@@ -32,25 +32,26 @@ PowerReading PowerMonitor::getReading()
     reading.timestamp = esp_timer_get_time();
     reading.current = sensor.getCurrent();
     reading.voltage = sensor.getBusVoltage();
-    reading.power = sensor.getMilliWatt();
-    // reading.tempC = sensor.getTemperature();
+    reading.power = sensor.getPower();
+    reading.shuntMilliVolts = sensor.getShuntMilliVolt();
+    reading.tempC = sensor.getTemperature();
 
     return reading;
 }
 
-void PowerMonitor::displayReadingSERIAL()
+void PowerMonitor::displayReadingSERIAL(const PowerReading& reading)
 {
     Serial.printf("INA228 (0x%02x):\n", address);
     Serial.println("\nBUSV\tSHUNTV\tCURRENT\tPOWER\tTEMP");
-    Serial.print(sensor.getBusVoltage());
+    Serial.print(reading.voltage);
     Serial.print("\t");
-    Serial.print(sensor.getShuntMilliVolt());
+    Serial.print(reading.shuntMilliVolts);
     Serial.print("\t");
-    Serial.print(sensor.getMilliAmpere());
+    Serial.print(reading.current * 1000.0f);
     Serial.print("\t");
-    Serial.print(sensor.getMilliWatt());
+    Serial.print(reading.power * 1000.0f);
     Serial.print("\t");
-    Serial.print(sensor.getTemperature());
+    Serial.print(reading.tempC);
     Serial.println();
     Serial.println();
 }

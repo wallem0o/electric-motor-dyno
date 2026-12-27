@@ -1,15 +1,16 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v1.3.0`
+**Project Version:** `v1.4.0`
 
 ## LATEST UPDATE 12-26-2026
-All sensors up and running.
-Adding OLED screen functionality now yay.
+OLED display is working and displaying all values correctly. 
+Used codex to code the oled display because I was having I2C problems with a previous library that I was using and pixel placement is too finicky for me.  
+I also am not creative for how the display should look lol.
 
 ## Overview
-This is my second portfolio project, following my high voltage fly swatter.
-The goal of this project is to characterize an electric RC powertrain by measuring electrical input power, rotational speed, temperature, generator output power, and overall drivetrain efficiency.
+This is my second portfolio project, following my high voltage fly swatter.  
+The goal of this project is to characterize an electric RC powertrain by measuring electrical input power, rotational speed, temperature, generator output power, and overall drivetrain efficiency.  
 Components used in this project include, but are not limited to:
 1. 1x BLDC 3650 2300KV RC MOTOR + 80A ESC
 2. 1x BRUSHED 775 DC MOTOR as GENERATOR
@@ -23,8 +24,8 @@ Components used in this project include, but are not limited to:
 10. 22AWG WIRE
 
 ## System Architecture
-Battery → current sensor → ESC → RC motor → transmission reduction → 775 motor → current sensor → load bank 
-With temperature sensors on both motors and esc.
+Battery → current sensor → ESC → RC motor → transmission reduction → 775 motor → current sensor → load bank  
+With temperature sensors on both motors and esc.  
 With hall effect sensor on 775 motor side of the transmission.
 
 ## Development Status
@@ -38,7 +39,7 @@ With hall effect sensor on 775 motor side of the transmission.
 - [x] Hall-effect RPM measurement using interrupts
 - [X] Three-sensor OneWire temperature bus
 - [X] RC motor control functions programmed
-- [ ] OLED interface
+- [X] OLED interface
 - [ ] Data logging
 - [ ] Mechanical assembly
 - [ ] Full dynamometer testing

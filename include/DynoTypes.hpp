@@ -14,7 +14,8 @@ struct PowerReading
 {
     float voltage;
     float current;
-    float power;
+    float power; // watts
+    float shuntMilliVolts;
     float tempC;
     int64_t timestamp;
 };
@@ -32,5 +33,14 @@ struct MotorParams
     uint16_t min_pw_us;
 };
 
+struct DataReading
+{
+    PowerReading powerIn;
+    PowerReading powerOut;
+    float motorTemp;
+    float genTemp;
+    float ambientTemp;
+    uint16_t rpm;
+};
 
 #endif

@@ -15,6 +15,7 @@
 #include "MotorControl.hpp"
 #include "PowerMonitor.hpp"
 #include "LEDControl.hpp"
+#include "DisplayControl.hpp"
 
 namespace
 {
@@ -39,6 +40,11 @@ namespace
 
 	MotorControl bldc(bldcParams, VRY_PIN);
 
+	DisplayControl oled;
+	bool oledReady = false;
+	DataReading data{};
+	uint32_t lastDisplayUpdate = 0;
+
 	void printAddress(DeviceAddress deviceAddress)
 	{
 		for (uint8_t i = 0; i < 8; i++)
@@ -52,7 +58,7 @@ namespace
 
 	void scanI2C(TwoWire &bus = Wire)
 	{
-		for (uint8_t addr = 0x40; addr <= 0x41; addr++)
+		for (uint8_t addr : {0x3C, 0x40, 0x41})
 		{
 			bus.beginTransmission(addr);
 			uint8_t err = bus.endTransmission();
@@ -77,7 +83,7 @@ void setup()
 	analogSetAttenuation(ADC_11db);
 
 	tempSensors.begin();
-	tempSensors.setWaitForConversion(true);
+	tempSensors.setWaitForConversion(false);
 
 	DeviceAddress test1, test2, test3;
 	tempSensors.getAddress(test1, 0);
@@ -88,23 +94,26 @@ void setup()
 	printAddress(test2);
 	printAddress(test3);
 
-
 	pinMode(HALL_PIN, INPUT_PULLUP);
 
-	Wire.setPins(SDA_PIN, SCL_PIN);
-	
-	if (Wire.begin())
+	if (Wire.begin(SDA_PIN, SCL_PIN, 100000))
 	{
 		Serial.println("I2C controller initialized.");
-		
-		Serial.println("Starting scan");
+
+		Serial.println("I2C scan at startup");
 		scanI2C();
 		Serial.println("Finished scan");
-		
+
 		inputPower.init();
 		outputPower.init();
+		Serial.println("I2C scan immediately before oled.init()");
+		scanI2C();
+		oledReady = oled.init();
+		Serial.println("I2C scan immediately after oled.init()");
+		scanI2C();
+		Serial.println("Finished post-OLED scan");
 	}
-	
+
 	else
 	{
 		Serial.println("I2C Connection Failed.");
@@ -116,7 +125,7 @@ void setup()
 			delay(500);
 		}
 	}
-	
+
 	bldc.init();
 	bldc.arm();
 	delay(1000);
@@ -139,10 +148,23 @@ void loop()
 
 	Serial.printf("Temps: %.2f, %.2f, %.2f\n\n", motorTempC, genTempC, ambTempC);
 
-	PowerReading inputReading = inputPower.getReading();
-	PowerReading outputReading = outputPower.getReading();
+	data.powerIn = inputPower.getReading();
+	data.powerOut = outputPower.getReading();
 
-	inputPower.displayReadingSERIAL();
-	outputPower.displayReadingSERIAL();
+	data.motorTemp = motorTempC;
+	data.genTemp = genTempC;
+	data.ambientTemp = ambTempC;
+
+	data.rpm = 12480; // Temporary test value
+
+	inputPower.displayReadingSERIAL(data.powerIn);
+	outputPower.displayReadingSERIAL(data.powerOut);
+
+	if (oledReady && millis() - lastDisplayUpdate >= 200)
+	{
+		oled.displayData(data);
+		lastDisplayUpdate = millis();
+	}
+
 	delay(100);
 }
