@@ -1,12 +1,11 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v1.4.0`
+**Project Version:** `v1.5.0`
 
-## LATEST UPDATE 12-26-2026
-OLED display is working and displaying all values correctly. 
-Used codex to code the oled display because I was having I2C problems with a previous library that I was using and pixel placement is too finicky for me.  
-I also am not creative for how the display should look lol.
+## LATEST UPDATE 12-27-2026
+Added RPMMonitor files to control and receive data from the hall effect sensor.  
+Still need to research and decide an optimal way to track and measure system RPM.
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.  

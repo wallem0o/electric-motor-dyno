@@ -83,16 +83,7 @@ void setup()
 	analogSetAttenuation(ADC_11db);
 
 	tempSensors.begin();
-	tempSensors.setWaitForConversion(false);
-
-	DeviceAddress test1, test2, test3;
-	tempSensors.getAddress(test1, 0);
-	tempSensors.getAddress(test2, 1);
-	tempSensors.getAddress(test3, 2);
-
-	printAddress(test1);
-	printAddress(test2);
-	printAddress(test3);
+	tempSensors.setWaitForConversion(false); // set to true later and change loop accordingly
 
 	pinMode(HALL_PIN, INPUT_PULLUP);
 
@@ -136,7 +127,7 @@ void loop()
 	setWS2812BtoGREEN(boardLed);
 	Serial.println("\nProgram looping...");
 
-	int hallState = digitalRead(12);
+	// int hallState = digitalRead(12);
 
 	bldc.runMotor(false);
 
