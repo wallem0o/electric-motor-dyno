@@ -121,16 +121,27 @@ void setup()
 		}
 	}
 
-	bldc.init();
+	if (!bldc.init())
+	{
+		Serial.println("Motor initialization failed.");
+		while (1)
+		{
+			setWS2812BtoRED(boardLed);
+			delay(500);
+			setWS2812BtoOFF(boardLed);
+			delay(500);
+		}
+	}
+
 	bldc.arm();
 	delay(1000);
+
+	setWS2812BtoGREEN(boardLed);
+	Serial.println("\nProgram looping...");
 }
 
 void loop()
 {
-	setWS2812BtoGREEN(boardLed);
-	Serial.println("\nProgram looping...");
-
 	bldc.runMotor(false);
 
 	if (tempSensors.isConversionComplete())

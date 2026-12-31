@@ -3,8 +3,8 @@
  *
  *    OLED display controls
  *    SSD1306 128x64
- * 
- *    Wrote with Codex because I didn't want to fight 
+ *
+ *    Wrote with Codex because I didn't want to fight
  *    with pixel placement and I'm not creative
  *
  */
@@ -42,12 +42,13 @@ bool DisplayControl::init()
     return true;
 }
 
-void DisplayControl::displayData(const DataReading& data)
+void DisplayControl::displayData(const DataReading &data)
 {
     char buf[32];
 
     display.clearDisplay();
-    auto textAt = [this](int x, int y, const char* text) {
+    auto textAt = [this](int x, int y, const char *text)
+    {
         display.setCursor(x, y);
         display.print(text);
     };
@@ -70,7 +71,8 @@ void DisplayControl::displayData(const DataReading& data)
     display.drawFastVLine(81, 9, 46, SSD1306_WHITE);
 
     // Reduce precision if needed to fit seven characters per channel.
-    auto number = [&](int x, int y, float value, int precision) {
+    auto number = [&](int x, int y, float value, int precision)
+    {
         for (; precision >= 0; --precision)
         {
             if (snprintf(buf, sizeof(buf), "%7.*f", precision, value) == 7)
@@ -81,13 +83,14 @@ void DisplayControl::displayData(const DataReading& data)
         }
         textAt(x, y, "    OVF");
     };
-    auto row = [&](int y, const char* label, float input, float output, int precision) {
+    auto row = [&](int y, const char *label, float input, float output, int precision)
+    {
         textAt(1, y, label);
         number(37, y, input, precision);
         number(85, y, output, precision);
     };
-    const auto& in = data.powerIn;
-    const auto& out = data.powerOut;
+    const auto &in = data.powerIn;
+    const auto &out = data.powerOut;
     row(17, "BUS V", in.voltage, out.voltage, 2);
     row(25, "SH mV", in.shuntMilliVolts, out.shuntMilliVolts, 2);
     row(33, "AMP A", in.current, out.current, 3);
@@ -97,7 +100,8 @@ void DisplayControl::displayData(const DataReading& data)
     // Motor, generator and ambient in Celsius. Hide disconnected probes.
     display.fillRect(0, 56, 128, 8, SSD1306_WHITE);
     display.setTextColor(SSD1306_BLACK);
-    auto temperature = [&](int x, char label, float value) {
+    auto temperature = [&](int x, char label, float value)
+    {
         if (value >= -55 && value <= 125)
             snprintf(buf, sizeof(buf), "%c:%3.0f", label, value);
         else
