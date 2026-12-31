@@ -1,11 +1,11 @@
 # Electric RC Motor Dynamometer
 By Josh Wall
 
-**Project Version:** `v1.5.0`
+**Project Version:** `v1.6.0`
 
-## LATEST UPDATE 12-27-2026
-Added RPMMonitor files to control and receive data from the hall effect sensor.  
-Still need to research and decide an optimal way to track and measure system RPM.
+## LATEST UPDATE 12-31-2026
+RPM is working alongside all other sensors. 
+Moving to hardware wiring and CAD design now. 
 
 ## Overview
 This is my second portfolio project, following my high voltage fly swatter.  
