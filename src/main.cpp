@@ -14,6 +14,7 @@
 #include "DynoConfig.hpp"
 #include "MotorControl.hpp"
 #include "PowerMonitor.hpp"
+#include "RPMMonitor.hpp"
 #include "LEDControl.hpp"
 #include "DisplayControl.hpp"
 
@@ -23,6 +24,8 @@ namespace
 
 	PowerMonitor inputPower(INA228_1_ADDR, INA_MAX_CURRENT, INA_SHUNT);
 	PowerMonitor outputPower(INA228_2_ADDR, INA_MAX_CURRENT, INA_SHUNT);
+
+	RPMMonitor hall(HALL_PIN);
 
 	OneWire onewire(ONE_WIRE_BUS);
 	DallasTemperature tempSensors(&onewire);
@@ -83,9 +86,10 @@ void setup()
 	analogSetAttenuation(ADC_11db);
 
 	tempSensors.begin();
-	tempSensors.setWaitForConversion(false); // set to true later and change loop accordingly
+	tempSensors.setWaitForConversion(false);
+	tempSensors.requestTemperatures();
 
-	pinMode(HALL_PIN, INPUT_PULLUP);
+	hall.init();
 
 	if (Wire.begin(SDA_PIN, SCL_PIN, 100000))
 	{
@@ -127,35 +131,26 @@ void loop()
 	setWS2812BtoGREEN(boardLed);
 	Serial.println("\nProgram looping...");
 
-	// int hallState = digitalRead(12);
-
 	bldc.runMotor(false);
 
-	tempSensors.requestTemperatures();
+	if (tempSensors.isConversionComplete())
+	{
 
-	float motorTempC = tempSensors.getTempC(MOTOR_TEMP_ADDR);
-	float genTempC = tempSensors.getTempC(GEN_TEMP_ADDR);
-	float ambTempC = tempSensors.getTempC(AMBIENT_TEMP_ADDR);
+		data.motorTemp = tempSensors.getTempC(MOTOR_TEMP_ADDR);
+		data.genTemp = tempSensors.getTempC(GEN_TEMP_ADDR);
+		data.ambientTemp = tempSensors.getTempC(AMBIENT_TEMP_ADDR);
 
-	Serial.printf("Temps: %.2f, %.2f, %.2f\n\n", motorTempC, genTempC, ambTempC);
+		tempSensors.requestTemperatures();
+	}
 
 	data.powerIn = inputPower.getReading();
 	data.powerOut = outputPower.getReading();
 
-	data.motorTemp = motorTempC;
-	data.genTemp = genTempC;
-	data.ambientTemp = ambTempC;
-
-	data.rpm = 12480; // Temporary test value
-
-	inputPower.displayReadingSERIAL(data.powerIn);
-	outputPower.displayReadingSERIAL(data.powerOut);
+	data.rpm = hall.getRPM();
 
 	if (oledReady && millis() - lastDisplayUpdate >= 200)
 	{
 		oled.displayData(data);
 		lastDisplayUpdate = millis();
 	}
-
-	delay(100);
 }
